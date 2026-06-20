@@ -23,6 +23,9 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
+        // Catat klik setiap kali halaman detail produk dibuka.
+        $product->increment('clicks');
+
         return view('products.show', compact('product'));
     }
 
